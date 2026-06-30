@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currency Converter</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:linear-gradient(135deg,#fff8fc,#fdebf5,#f7efff);
+overflow:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:-120px;
+left:-120px;
+width:320px;
+height:320px;
+background:rgba(255,193,220,.28);
+border-radius:50%;
+filter:blur(40px);
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+right:-100px;
+bottom:-100px;
+width:280px;
+height:280px;
+background:rgba(223,202,255,.28);
+border-radius:50%;
+filter:blur(45px);
+z-index:-1;
+}
+
+.container{
+width:400px;
+background:rgba(255,255,255,.88);
+backdrop-filter:blur(12px);
+padding:32px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,.7);
+box-shadow:
+0 20px 45px rgba(223,171,197,.22),
+0 8px 20px rgba(0,0,0,.06);
+text-align:center;
+transition:.35s ease;
+animation:fadeIn .6s ease;
+}
+
+.container:hover{
+transform:translateY(-3px);
+}
+
+img{
+width:72px;
+margin-bottom:12px;
+padding:10px;
+background:linear-gradient(135deg,#ffe8f3,#f8ecff);
+border-radius:18px;
+box-shadow:0 8px 18px rgba(237,180,207,.25);
+}
+
+h1{
+font-size:34px;
+font-weight:700;
+color:#9b5f82;
+margin-bottom:8px;
+letter-spacing:.3px;
+}
+
+p{
+color:#8d7b88;
+margin-bottom:25px;
+font-size:15px;
+}
+
+label{
+display:block;
+text-align:left;
+margin:14px 0 7px;
+font-weight:600;
+color:#8b6278;
+font-size:15px;
+}
+
+input,
+select{
+width:100%;
+padding:13px 14px;
+font-size:15px;
+border:1px solid #efd8e7;
+border-radius:14px;
+outline:none;
+background:#fffafd;
+color:#555;
+transition:.3s;
+}
+
+input:focus,
+select:focus{
+border-color:#e7b3d0;
+background:#fff;
+box-shadow:0 0 0 4px rgba(243,197,220,.25);
+}
+
+input::placeholder{
+color:#b89aad;
+}
+
+.row{
+display:flex;
+gap:15px;
+margin-top:10px;
+}
+
+.col{
+flex:1;
+}
+
+button{
+width:100%;
+margin-top:24px;
+padding:14px;
+font-size:17px;
+font-weight:600;
+border:none;
+border-radius:16px;
+background:linear-gradient(135deg,#f7b7d5,#e8c5ff);
+color:#6b4760;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 20px rgba(234,179,207,.28);
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 15px 28px rgba(234,179,207,.36);
+background:linear-gradient(135deg,#f5aeca,#e2b8fb);
+}
+
+button:active{
+transform:scale(.98);
+}
+
+.result{
+margin-top:24px;
+padding:22px;
+border-radius:18px;
+background:linear-gradient(135deg,#fff8fc,#fdf4ff);
+border:1px solid #f0dce8;
+box-shadow:0 10px 22px rgba(232,188,213,.18);
+transition:.3s;
+}
+
+.result:hover{
+box-shadow:0 14px 28px rgba(232,188,213,.25);
+}
+
+.result h2{
+font-size:19px;
+font-weight:600;
+margin-bottom:12px;
+color:#8b6278;
+}
+
+#result{
+font-size:30px;
+font-weight:700;
+color:#b25f91;
+letter-spacing:.4px;
+word-break:break-word;
+}
+
+.footer{
+margin-top:20px;
+font-size:13px;
+color:#9f8c97;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:480px){
+
+.container{
+width:100%;
+padding:24px;
+}
+
+.row{
+flex-direction:column;
+gap:0;
+}
+
+h1{
+font-size:30px;
+}
+
+#result{
+font-size:26px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png" alt="Currency">
+
+<h1>Currency Converter</h1>
+<p>Convert currencies easily ✨</p>
+
+<label>Amount</label>
+<input type="number" id="amount" placeholder="Enter amount">
+
+<div class="row">
+
+<div class="col">
+<label>From</label>
+<select id="from">
+<option value="INR">🇮🇳 INR</option>
+<option value="USD">🇺🇸 USD</option>
+<option value="EUR">🇪🇺 EUR</option>
+<option value="GBP">🇬🇧 GBP</option>
+<option value="JPY">🇯🇵 JPY</option>
+</select>
+</div>
+
+<div class="col">
+<label>To</label>
+<select id="to">
+<option value="USD">🇺🇸 USD</option>
+<option value="INR">🇮🇳 INR</option>
+<option value="EUR">🇪🇺 EUR</option>
+<option value="GBP">🇬🇧 GBP</option>
+<option value="JPY">🇯🇵 JPY</option>
+</select>
+</div>
+
+</div>
+
+<button onclick="convert()">Convert</button>
+
+<div class="result">
+<h2>Result</h2>
+<div id="result">0.00</div>
+</div>
+
+</div>
+
+<script>
+
+const rates={
+USD:1,
+INR:86,
+EUR:0.92,
+GBP:0.79,
+JPY:145
+};
+
+function convert(){
+
+let amount=parseFloat(document.getElementById("amount").value);
+
+let from=document.getElementById("from").value;
+
+let to=document.getElementById("to").value;
+
+if(isNaN(amount)){
+alert("Please enter an amount");
+return;
+}
+
+let usd=amount/rates[from];
+
+let converted=usd*rates[to];
+
+document.getElementById("result").innerHTML=
+converted.toFixed(2)+" "+to;
+
+}
+
+</script>
+
+</body>
+</html>

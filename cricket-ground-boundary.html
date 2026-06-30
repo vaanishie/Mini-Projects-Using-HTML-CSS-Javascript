@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Ground Boundary</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#eef3f8;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:850px;
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    padding:25px;
+    text-align:center;
+}
+
+h1{
+    color:#1f3b64;
+    margin-bottom:8px;
+    font-size:30px;
+}
+
+p{
+    color:#6b7280;
+    margin-bottom:20px;
+    font-size:15px;
+}
+
+.canvas-box{
+    display:flex;
+    justify-content:center;
+    overflow:auto;
+    border:1px solid #d6dde8;
+    border-radius:12px;
+    background:#f8fafc;
+    padding:15px;
+}
+
+canvas{
+    max-width:100%;
+    height:auto;
+    background:#dceefc;
+    border-radius:10px;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    padding:12px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.25s;
+}
+
+#drawBtn{
+    background:#1f3b64;
+    color:white;
+}
+
+#drawBtn:hover{
+    background:#2d4f82;
+}
+
+#resetBtn{
+    background:#e5e7eb;
+    color:#374151;
+}
+
+#resetBtn:hover{
+    background:#d5dae1;
+}
+
+.footer{
+    margin-top:18px;
+    color:#6b7280;
+    font-size:14px;
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:24px;
+    }
+
+    .container{
+        padding:18px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Cricket Ground Boundary</h1>
+    <p>Simple Cricket Ground Layout using HTML5 Canvas</p>
+
+    <div class="canvas-box">
+        <canvas id="ground" width="700" height="500"></canvas>
+    </div>
+
+    <div class="controls">
+        <button id="drawBtn">Redraw Ground</button>
+        <button id="resetBtn">Clear Ground</button>
+    </div>
+
+    <div class="footer">
+        Canvas Based Cricket Ground Simulation
+    </div>
+
+</div>
+
+<script>
+
+const canvas=document.getElementById("ground");
+const ctx=canvas.getContext("2d");
+
+// Draw player
+
+function player(x,y){
+    ctx.fillStyle="#1f3b64";
+    ctx.beginPath();
+    ctx.arc(x,y,10,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.strokeStyle="#ffffff";
+    ctx.lineWidth=2;
+    ctx.stroke();
+}
+
+// Draw ground
+
+function drawGround(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#b9dffb";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#4f8f47";
+    ctx.beginPath();
+    ctx.arc(350,250,220,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.strokeStyle="#ffffff";
+    ctx.lineWidth=4;
+    ctx.stroke();
+
+    ctx.strokeStyle="#ffffff";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.arc(350,250,120,0,Math.PI*2);
+    ctx.stroke();
+
+    ctx.fillStyle="#9b6a3b";
+    ctx.fillRect(325,150,50,200);
+
+    ctx.strokeStyle="#ffffff";
+    ctx.lineWidth=3;
+
+    for(let i=0;i<3;i++){
+        ctx.beginPath();
+        ctx.moveTo(335+i*8,150);
+        ctx.lineTo(335+i*8,130);
+        ctx.stroke();
+    }
+
+    for(let i=0;i<3;i++){
+        ctx.beginPath();
+        ctx.moveTo(335+i*8,350);
+        ctx.lineTo(335+i*8,370);
+        ctx.stroke();
+    }
+
+    player(250,200);
+    player(450,200);
+    player(350,420);
+
+}
+
+drawGround();
+
+// Redraw
+
+document.getElementById("drawBtn").onclick=function(){
+    drawGround();
+};
+
+// Clear
+
+document.getElementById("resetBtn").onclick=function(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+};
+
+</script>
+
+</body>
+</html>

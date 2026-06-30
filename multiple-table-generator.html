@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplication Table Generator</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:linear-gradient(135deg,#fff8fc,#fdebf5,#f7efff);
+overflow:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:-120px;
+left:-120px;
+width:320px;
+height:320px;
+background:rgba(255,194,222,.28);
+border-radius:50%;
+filter:blur(45px);
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+bottom:-120px;
+right:-100px;
+width:280px;
+height:280px;
+background:rgba(223,201,255,.30);
+border-radius:50%;
+filter:blur(45px);
+z-index:-1;
+}
+
+.container{
+width:100%;
+max-width:430px;
+background:rgba(255,255,255,.88);
+backdrop-filter:blur(14px);
+padding:32px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,.7);
+box-shadow:
+0 20px 45px rgba(227,176,202,.22),
+0 8px 18px rgba(0,0,0,.06);
+animation:fadeIn .6s ease;
+transition:.35s;
+}
+
+.container:hover{
+transform:translateY(-3px);
+}
+
+h2{
+text-align:center;
+font-size:34px;
+color:#9b5f82;
+margin-bottom:8px;
+}
+
+p{
+text-align:center;
+color:#8f7a89;
+font-size:15px;
+margin-bottom:25px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+color:#8b6278;
+font-weight:600;
+}
+
+input{
+width:100%;
+padding:13px 14px;
+border:1px solid #efd8e7;
+border-radius:14px;
+font-size:15px;
+outline:none;
+background:#fffafd;
+transition:.3s;
+}
+
+input::placeholder{
+color:#b89aad;
+}
+
+input:focus{
+border-color:#e8b6d1;
+background:#fff;
+box-shadow:0 0 0 4px rgba(243,198,220,.25);
+}
+
+.buttons{
+display:flex;
+gap:14px;
+margin-top:22px;
+}
+
+button{
+flex:1;
+padding:13px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+font-size:15px;
+font-weight:600;
+transition:.3s;
+box-shadow:0 8px 18px rgba(233,187,212,.22);
+}
+
+.generate{
+background:linear-gradient(135deg,#f7b8d5,#e7c6ff);
+color:#6b4760;
+}
+
+.generate:hover{
+transform:translateY(-2px);
+background:linear-gradient(135deg,#f5afca,#e1b8fb);
+box-shadow:0 12px 22px rgba(233,187,212,.32);
+}
+
+.reset{
+background:linear-gradient(135deg,#fff6fa,#f5ebf9);
+color:#8b6278;
+}
+
+.reset:hover{
+transform:translateY(-2px);
+background:linear-gradient(135deg,#fff0f7,#f2e5f8);
+box-shadow:0 12px 22px rgba(233,187,212,.28);
+}
+
+button:active{
+transform:scale(.98);
+}
+
+#output{
+margin-top:26px;
+border:1px solid #f0dce8;
+border-radius:18px;
+background:linear-gradient(135deg,#fff8fc,#fdf4ff);
+padding:18px;
+min-height:110px;
+color:#7b5c71;
+line-height:1.9;
+font-size:16px;
+box-shadow:0 10px 22px rgba(233,188,214,.15);
+transition:.3s;
+}
+
+#output:hover{
+box-shadow:0 14px 28px rgba(233,188,214,.22);
+}
+
+.footer{
+margin-top:22px;
+text-align:center;
+color:#a38a99;
+font-size:13px;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(18px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:480px){
+
+.container{
+padding:24px;
+}
+
+.buttons{
+flex-direction:column;
+}
+
+h2{
+font-size:30px;
+}
+
+#output{
+font-size:15px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌸 Multiplication Table</h2>
+
+<p>Generate the multiplication table of any number ✨</p>
+
+<label>Enter Number</label>
+
+<input
+type="number"
+id="numInput"
+placeholder="Example: 7">
+
+<div class="buttons">
+
+<button class="generate" onclick="generateTable()">
+💗 Generate
+</button>
+
+<button class="reset" onclick="resetTable()">
+🔄 Reset
+</button>
+
+</div>
+
+<div id="output">
+Enter a number to generate its table.
+</div>
+
+<div class="footer">
+Tables are generated from 1 to 10
+</div>
+
+</div>
+
+<script>
+
+// Generate table
+
+function generateTable(){
+
+let num=document.getElementById("numInput").value.trim();
+let output=document.getElementById("output");
+
+output.innerHTML="";
+
+if(num===""){
+output.innerHTML="Please enter a valid number.";
+return;
+}
+
+for(let i=1;i<=10;i++){
+output.innerHTML+=num+" × "+i+" = "+(num*i)+"<br>";
+}
+
+}
+
+// Reset
+
+function resetTable(){
+
+document.getElementById("numInput").value="";
+document.getElementById("output").innerHTML="Enter a number to generate its table.";
+
+}
+
+</script>
+
+</body>
+</html>

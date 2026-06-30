@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATM Machine Simulator</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Tahoma,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#fff8fc,#fdebf5,#f7efff);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+overflow:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:-120px;
+left:-120px;
+width:320px;
+height:320px;
+background:rgba(255,194,222,.28);
+border-radius:50%;
+filter:blur(45px);
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+bottom:-120px;
+right:-100px;
+width:280px;
+height:280px;
+background:rgba(223,201,255,.30);
+border-radius:50%;
+filter:blur(45px);
+z-index:-1;
+}
+
+.container{
+width:100%;
+max-width:430px;
+background:rgba(255,255,255,.88);
+backdrop-filter:blur(14px);
+padding:32px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,.7);
+box-shadow:
+0 20px 45px rgba(227,176,202,.22),
+0 8px 18px rgba(0,0,0,.06);
+animation:fadeIn .6s ease;
+transition:.35s;
+}
+
+.container:hover{
+transform:translateY(-3px);
+}
+
+h2{
+text-align:center;
+font-size:34px;
+color:#9b5f82;
+margin-bottom:8px;
+letter-spacing:.3px;
+}
+
+.subtitle{
+text-align:center;
+color:#8f7a89;
+margin-bottom:24px;
+font-size:15px;
+}
+
+.balance-box{
+background:linear-gradient(135deg,#fff7fc,#fdf4ff);
+border:1px solid #f0dce8;
+border-radius:18px;
+padding:22px;
+text-align:center;
+margin-bottom:24px;
+box-shadow:0 10px 22px rgba(233,188,214,.18);
+transition:.3s;
+}
+
+.balance-box:hover{
+transform:translateY(-2px);
+box-shadow:0 14px 28px rgba(233,188,214,.25);
+}
+
+.balance-box h3{
+color:#8b6278;
+margin-bottom:10px;
+font-size:18px;
+}
+
+.balance-box p{
+color:#b25f91;
+font-size:34px;
+font-weight:700;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+color:#8b6278;
+font-weight:600;
+}
+
+input{
+width:100%;
+padding:13px 14px;
+border:1px solid #efd8e7;
+border-radius:14px;
+outline:none;
+font-size:15px;
+background:#fffafd;
+transition:.3s;
+}
+
+input::placeholder{
+color:#b89aad;
+}
+
+input:focus{
+border-color:#e8b6d1;
+background:#fff;
+box-shadow:0 0 0 4px rgba(243,198,220,.25);
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+margin-top:22px;
+}
+
+button{
+padding:13px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+font-size:15px;
+font-weight:600;
+transition:.3s;
+box-shadow:0 8px 18px rgba(233,187,212,.22);
+}
+
+.deposit{
+background:linear-gradient(135deg,#f7b8d5,#e7c6ff);
+color:#6b4760;
+}
+
+.deposit:hover{
+transform:translateY(-2px);
+background:linear-gradient(135deg,#f5afca,#e1b8fb);
+box-shadow:0 12px 22px rgba(233,187,212,.32);
+}
+
+.withdraw{
+background:linear-gradient(135deg,#ffd5e7,#f7c8dd);
+color:#7d4b67;
+}
+
+.withdraw:hover{
+transform:translateY(-2px);
+background:linear-gradient(135deg,#ffc9df,#f4b9d4);
+box-shadow:0 12px 22px rgba(233,187,212,.32);
+}
+
+.check{
+background:linear-gradient(135deg,#f3d8ff,#ebc8ff);
+color:#735388;
+}
+
+.check:hover{
+transform:translateY(-2px);
+background:linear-gradient(135deg,#eccdff,#e2b9ff);
+box-shadow:0 12px 22px rgba(221,189,255,.32);
+}
+
+.reset{
+background:linear-gradient(135deg,#fff6fa,#f6edf8);
+color:#8b6278;
+}
+
+.reset:hover{
+transform:translateY(-2px);
+background:linear-gradient(135deg,#fff0f7,#f3e6f8);
+box-shadow:0 12px 22px rgba(233,187,212,.28);
+}
+
+button:active{
+transform:scale(.98);
+}
+
+#message{
+margin-top:22px;
+padding:14px;
+background:linear-gradient(135deg,#fff8fc,#fcf2ff);
+border:1px solid #f0dce8;
+border-radius:14px;
+text-align:center;
+font-weight:600;
+color:#9b5f82;
+min-height:52px;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 8px 18px rgba(232,188,214,.15);
+transition:.3s;
+}
+
+.footer{
+margin-top:22px;
+text-align:center;
+color:#a38a99;
+font-size:13px;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(18px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:480px){
+
+.container{
+padding:24px;
+}
+
+.buttons{
+grid-template-columns:1fr;
+}
+
+h2{
+font-size:30px;
+}
+
+.balance-box p{
+font-size:30px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏧 ATM Machine</h2>
+
+<div class="subtitle">
+Cute ATM Machine ✨
+</div>
+
+<div class="balance-box">
+<h3>Available Balance</h3>
+<p>₹ <span id="balance">5000</span></p>
+</div>
+
+<label>Enter Amount</label>
+
+<input
+type="number"
+id="amount"
+placeholder="Enter amount">
+
+<div class="buttons">
+
+<button class="deposit" onclick="depositMoney()">
+💗 Deposit
+</button>
+
+<button class="withdraw" onclick="withdrawMoney()">
+💸 Withdraw
+</button>
+
+<button class="check" onclick="checkBalance()">
+💳 Check Balance
+</button>
+
+<button class="reset" onclick="resetAccount()">
+🔄 Reset
+</button>
+
+</div>
+
+<div id="message">
+Welcome! 🌸
+</div>
+
+<div class="footer">
+Demo ATM Simulation
+</div>
+
+</div>
+
+<script>
+
+// Initial balance
+
+let balance=5000;
+
+// Update balance
+
+function updateBalance(){
+
+document.getElementById("balance").innerText=balance;
+
+}
+
+// Deposit
+
+function depositMoney(){
+
+let amount=Number(document.getElementById("amount").value);
+
+if(amount<=0 || isNaN(amount)){
+document.getElementById("message").innerText="Enter a valid amount.";
+return;
+}
+
+balance+=amount;
+
+updateBalance();
+
+document.getElementById("message").innerText="₹ "+amount+" deposited successfully.";
+
+document.getElementById("amount").value="";
+
+}
+
+// Withdraw
+
+function withdrawMoney(){
+
+let amount=Number(document.getElementById("amount").value);
+
+if(amount<=0 || isNaN(amount)){
+document.getElementById("message").innerText="Enter a valid amount.";
+return;
+}
+
+if(amount>balance){
+document.getElementById("message").innerText="Insufficient balance.";
+return;
+}
+
+balance-=amount;
+
+updateBalance();
+
+document.getElementById("message").innerText="₹ "+amount+" withdrawn successfully.";
+
+document.getElementById("amount").value="";
+
+}
+
+// Check balance
+
+function checkBalance(){
+
+document.getElementById("message").innerText="Current Balance : ₹ "+balance;
+
+}
+
+// Reset
+
+function resetAccount(){
+
+balance=5000;
+
+updateBalance();
+
+document.getElementById("amount").value="";
+
+document.getElementById("message").innerText="Account reset successfully.";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,sans-serif;
+}
+
+body{
+    background:#eef3f8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    background:#fff;
+    border-radius:16px;
+    padding:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+h2{
+    color:#1f3b64;
+    text-align:center;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#6b7280;
+    margin-bottom:25px;
+    font-size:14px;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#1f3b64;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:8px;
+    font-size:15px;
+    transition:.3s;
+}
+
+#addBtn{
+    background:#1f3b64;
+    color:#fff;
+    padding:12px 20px;
+}
+
+#addBtn:hover{
+    background:#2d4f82;
+}
+
+.actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:20px 0;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.counter{
+    color:#374151;
+    font-weight:600;
+}
+
+#clearBtn{
+    background:#e5e7eb;
+    color:#374151;
+    padding:10px 18px;
+}
+
+#clearBtn:hover{
+    background:#d6dae0;
+}
+
+ul{
+    list-style:none;
+}
+
+li{
+    background:#f8fafc;
+    border:1px solid #dbe3ec;
+    border-radius:8px;
+    padding:12px 15px;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.task{
+    flex:1;
+    cursor:pointer;
+    word-break:break-word;
+}
+
+.completed{
+    text-decoration:line-through;
+    color:#9ca3af;
+}
+
+.deleteBtn{
+    background:#dc2626;
+    color:white;
+    padding:8px 12px;
+}
+
+.deleteBtn:hover{
+    background:#b91c1c;
+}
+
+.footer{
+    margin-top:20px;
+    text-align:center;
+    color:#6b7280;
+    font-size:13px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>To-Do List</h2>
+
+<div class="subtitle">
+Manage your daily tasks easily.
+</div>
+
+<div class="input-box">
+
+<input
+type="text"
+id="taskInput"
+placeholder="Enter a new task">
+
+<button id="addBtn" onclick="addTask()">
+Add
+</button>
+
+</div>
+
+<div class="actions">
+
+<div class="counter">
+Tasks : <span id="count">0</span>
+</div>
+
+<button id="clearBtn" onclick="clearTasks()">
+Clear All
+</button>
+
+</div>
+
+<ul id="taskList"></ul>
+
+<div class="footer">
+Click a task to mark it as completed.
+</div>
+
+</div>
+
+<script>
+
+// Update count
+
+function updateCount(){
+
+document.getElementById("count").innerText=document.querySelectorAll("#taskList li").length;
+
+}
+
+// Add task
+
+function addTask(){
+
+let input=document.getElementById("taskInput");
+let text=input.value.trim();
+
+if(text===""){
+alert("Please enter a task.");
+return;
+}
+
+let li=document.createElement("li");
+
+let span=document.createElement("span");
+span.className="task";
+span.innerText=text;
+
+span.onclick=function(){
+
+span.classList.toggle("completed");
+
+};
+
+let del=document.createElement("button");
+del.innerText="Delete";
+del.className="deleteBtn";
+
+del.onclick=function(){
+
+li.remove();
+updateCount();
+
+};
+
+li.appendChild(span);
+li.appendChild(del);
+
+document.getElementById("taskList").appendChild(li);
+
+input.value="";
+input.focus();
+
+updateCount();
+
+}
+
+// Clear tasks
+
+function clearTasks(){
+
+document.getElementById("taskList").innerHTML="";
+updateCount();
+
+}
+
+// Enter key
+
+document.getElementById("taskInput").addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+addTask();
+}
+
+});
+
+</script>
+
+</body>
+</html>

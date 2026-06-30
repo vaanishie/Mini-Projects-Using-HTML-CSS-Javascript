@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Tahoma,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#fff8fc,#fdebf5,#f7efff);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+overflow:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:-120px;
+left:-120px;
+width:320px;
+height:320px;
+background:rgba(255,194,222,.28);
+border-radius:50%;
+filter:blur(45px);
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+bottom:-120px;
+right:-100px;
+width:280px;
+height:280px;
+background:rgba(223,201,255,.30);
+border-radius:50%;
+filter:blur(45px);
+z-index:-1;
+}
+
+.container{
+width:100%;
+max-width:700px;
+background:rgba(255,255,255,.88);
+backdrop-filter:blur(14px);
+border-radius:24px;
+padding:32px;
+border:1px solid rgba(255,255,255,.7);
+box-shadow:
+0 20px 45px rgba(227,176,202,.22),
+0 8px 18px rgba(0,0,0,.06);
+animation:fadeIn .6s ease;
+transition:.35s;
+}
+
+.container:hover{
+transform:translateY(-3px);
+}
+
+h2{
+text-align:center;
+font-size:34px;
+color:#9b5f82;
+margin-bottom:8px;
+}
+
+.subtitle{
+text-align:center;
+color:#8f7a89;
+margin-bottom:25px;
+font-size:15px;
+}
+
+.summary{
+background:linear-gradient(135deg,#fff7fc,#fdf4ff);
+border:1px solid #f0dce8;
+border-radius:20px;
+padding:22px;
+text-align:center;
+margin-bottom:25px;
+box-shadow:0 12px 24px rgba(233,188,214,.18);
+transition:.3s;
+}
+
+.summary:hover{
+transform:translateY(-2px);
+box-shadow:0 16px 30px rgba(233,188,214,.25);
+}
+
+.summary h3{
+color:#8b6278;
+margin-bottom:8px;
+font-size:18px;
+}
+
+.summary p{
+color:#b25f91;
+font-size:34px;
+font-weight:700;
+}
+
+.input-group{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:14px;
+}
+
+input,
+select{
+padding:13px 14px;
+border:1px solid #efd8e7;
+border-radius:14px;
+outline:none;
+font-size:15px;
+background:#fffafd;
+transition:.3s;
+}
+
+input::placeholder{
+color:#b89aad;
+}
+
+input:focus,
+select:focus{
+border-color:#e8b6d1;
+background:#fff;
+box-shadow:0 0 0 4px rgba(243,198,220,.25);
+}
+
+.buttons{
+display:flex;
+gap:14px;
+margin-top:22px;
+}
+
+button{
+flex:1;
+padding:13px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+font-size:15px;
+font-weight:600;
+transition:.3s;
+box-shadow:0 8px 18px rgba(233,187,212,.22);
+}
+
+.add{
+background:linear-gradient(135deg,#f7b8d5,#e7c6ff);
+color:#6b4760;
+}
+
+.add:hover{
+transform:translateY(-2px);
+background:linear-gradient(135deg,#f5afca,#e1b8fb);
+box-shadow:0 12px 22px rgba(233,187,212,.32);
+}
+
+.clear{
+background:linear-gradient(135deg,#fff6fa,#f5ebf9);
+color:#8b6278;
+}
+
+.clear:hover{
+transform:translateY(-2px);
+background:linear-gradient(135deg,#fff0f7,#f2e5f8);
+box-shadow:0 12px 22px rgba(233,187,212,.28);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:28px;
+overflow:hidden;
+border-radius:16px;
+box-shadow:0 10px 22px rgba(233,188,214,.15);
+}
+
+thead{
+background:linear-gradient(135deg,#f7b8d5,#e7c6ff);
+}
+
+th{
+padding:14px;
+color:#6b4760;
+font-weight:600;
+}
+
+td{
+padding:14px;
+text-align:center;
+background:#fffafd;
+border-bottom:1px solid #f4dfe9;
+color:#6e5a66;
+transition:.3s;
+}
+
+tbody tr:hover td{
+background:#fff5fb;
+}
+
+.deleteBtn{
+background:linear-gradient(135deg,#ffb9cf,#f7a8c2);
+color:#7d3e5d;
+border:none;
+padding:8px 14px;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+box-shadow:none;
+}
+
+.deleteBtn:hover{
+transform:translateY(-2px);
+background:linear-gradient(135deg,#ffacc7,#f39fba);
+}
+
+.footer{
+margin-top:22px;
+text-align:center;
+color:#a38a99;
+font-size:13px;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(18px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:650px){
+
+.container{
+padding:24px;
+}
+
+.input-group{
+grid-template-columns:1fr;
+}
+
+.buttons{
+flex-direction:column;
+}
+
+table{
+display:block;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+h2{
+font-size:30px;
+}
+
+.summary p{
+font-size:30px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>💖 Expense Tracker</h2>
+
+<div class="subtitle">
+Track your daily expenses easily ✨
+</div>
+
+<div class="summary">
+
+<h3>Total Expense</h3>
+
+<p>₹ <span id="total">0</span></p>
+
+</div>
+
+<div class="input-group">
+
+<input
+type="text"
+id="expenseName"
+placeholder="Expense Name">
+
+<input
+type="number"
+id="expenseAmount"
+placeholder="Amount">
+
+<select id="category">
+<option>🍔 Food</option>
+<option>🚗 Travel</option>
+<option>🛍️ Shopping</option>
+<option>💡 Bills</option>
+<option>🌸 Other</option>
+</select>
+
+</div>
+
+<div class="buttons">
+
+<button class="add" onclick="addExpense()">
+💗 Add Expense
+</button>
+
+<button class="clear" onclick="clearExpenses()">
+🧹 Clear All
+</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Expense</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="expenseList">
+
+</tbody>
+
+</table>
+
+<div class="footer">
+Simple Expense Tracker using HTML, CSS and JavaScript
+</div>
+
+</div>
+
+<script>
+
+let total=0;
+
+// Add expense
+
+function addExpense(){
+
+let name=document.getElementById("expenseName").value.trim();
+let amount=Number(document.getElementById("expenseAmount").value);
+let category=document.getElementById("category").value;
+
+if(name==="" || amount<=0 || isNaN(amount)){
+alert("Please enter valid expense details.");
+return;
+}
+
+let row=document.createElement("tr");
+
+row.innerHTML=`
+<td>${name}</td>
+<td>${category}</td>
+<td>₹ ${amount}</td>
+<td><button class="deleteBtn">Delete</button></td>
+`;
+
+row.querySelector("button").onclick=function(){
+
+total-=amount;
+updateTotal();
+row.remove();
+
+};
+
+document.getElementById("expenseList").appendChild(row);
+
+total+=amount;
+
+updateTotal();
+
+document.getElementById("expenseName").value="";
+document.getElementById("expenseAmount").value="";
+document.getElementById("category").selectedIndex=0;
+
+}
+
+// Update total
+
+function updateTotal(){
+
+document.getElementById("total").innerText=total;
+
+}
+
+// Clear expenses
+
+function clearExpenses(){
+
+document.getElementById("expenseList").innerHTML="";
+total=0;
+updateTotal();
+
+}
+
+</script>
+
+</body>
+</html>
